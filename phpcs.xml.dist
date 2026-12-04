@@ -59,4 +59,18 @@
 	<rule ref="Squiz.Commenting.ClassComment.Missing">
 		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>
+
+	<!-- The WordPress test suite needs its own globals, test class names and direct checks of the order tables. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_putenv">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
 </ruleset>

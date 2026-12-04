@@ -263,20 +263,20 @@ class Souk_Tools_Order_Meta {
 			return $counts;
 		}
 
+		// meta_key / meta_value / meta_compare work with both order storages. ("meta_query" is
+		// ignored by the old posts storage.) Dates are "YYYY-MM-DD", so comparing them as text works.
+		// phpcs:disable WordPress.DB.SlowDBQuery -- Only upcoming orders with a slot, and the result is cached.
 		$orders = wc_get_orders(
 			array(
-				'limit'      => -1,
-				'status'     => self::statuses_holding_a_slot(),
-				'type'       => 'shop_order',
-				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only upcoming orders with a slot, and the result is cached.
-					array(
-						'key'     => self::DATE_KEY,
-						'value'   => current_datetime()->format( 'Y-m-d' ),
-						'compare' => '>=',
-					),
-				),
+				'limit'        => -1,
+				'status'       => self::statuses_holding_a_slot(),
+				'type'         => 'shop_order',
+				'meta_key'     => self::DATE_KEY,
+				'meta_value'   => current_datetime()->format( 'Y-m-d' ),
+				'meta_compare' => '>=',
 			)
 		);
+		// phpcs:enable
 
 		$counts = array();
 		foreach ( $orders as $order ) {
@@ -286,6 +286,12 @@ class Souk_Tools_Order_Meta {
 			}
 
 			$counts[ $booking['date'] ][ $booking['slot'] ] = ( $counts[ $booking['date'] ][ $booking['slot'] ] ?? 0 ) + 1;
+		}
+
+		// Same order every time: days, then times.
+		ksort( $counts );
+		foreach ( $counts as $date => $slots ) {
+			ksort( $counts[ $date ] );
 		}
 
 		// Kept for an hour at most, so past days drop out of the cache.

@@ -137,7 +137,10 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 		// WooCommerce drops "0" when it saves a multiselect.
 		$weekdays = array();
 		for ( $day = 1; $day <= 7; $day++ ) {
-			$weekdays[ (string) $day ] = $wp_locale->get_weekday( $day % 7 );
+			// WooCommerce also reads these settings while it installs, before the locale is loaded.
+			$weekdays[ (string) $day ] = $wp_locale
+				? $wp_locale->get_weekday( $day % 7 )
+				: gmdate( 'l', strtotime( 'Monday this week +' . ( $day - 1 ) . ' days' ) );
 		}
 
 		return array(
