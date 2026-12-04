@@ -58,7 +58,7 @@ class Souk_Tools_Settings {
 
 			case 'whatsapp_product_message':
 				/* translators: Default WhatsApp message. Keep the words in {braces}, they are replaced by the order details. */
-				return __( "Hello {site}, I would like to order:\n{product} x {quantity} ({price})\n{url}", 'souk-tools' );
+				return __( "Hello {site}, I would like to order:\n{quantity} x {product} ({price} each)\nTotal: {total}\n{url}", 'souk-tools' );
 
 			case 'whatsapp_cart_message':
 				/* translators: Default WhatsApp message. Keep the words in {braces}, they are replaced by the order details. */

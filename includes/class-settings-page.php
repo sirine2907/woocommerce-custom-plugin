@@ -103,7 +103,7 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 				'id'                => $p . 'whatsapp_product_message',
 				'type'              => 'textarea',
 				'title'             => __( 'Product page message', 'souk-tools' ),
-				'desc'              => __( 'You can use {product}, {quantity}, {price}, {url} and {site}.', 'souk-tools' ),
+				'desc'              => __( 'You can use {product}, {quantity}, {price} (one item), {total} (price x quantity), {url} and {site}.', 'souk-tools' ),
 				'default'           => Souk_Tools_Settings::default_value( 'whatsapp_product_message' ),
 				'css'               => 'min-height: 90px;',
 				'custom_attributes' => array( 'rows' => 4 ),

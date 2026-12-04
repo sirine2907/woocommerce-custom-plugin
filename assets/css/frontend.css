@@ -1,0 +1,50 @@
+/* Souk Tools: WhatsApp order button. */
+
+.souk-tools-whatsapp {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	padding: 0.7em 1.2em;
+	border-radius: 4px;
+	background: #0f7a4d; /* WhatsApp-like green, dark enough for white text (AA). */
+	color: #fff;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	vertical-align: middle;
+}
+
+.souk-tools-whatsapp:hover,
+.souk-tools-whatsapp:focus {
+	background: #0a5c3a;
+	color: #fff;
+	text-decoration: none;
+}
+
+.souk-tools-whatsapp:focus-visible {
+	outline: 2px solid #0a5c3a;
+	outline-offset: 2px;
+}
+
+.souk-tools-whatsapp__icon {
+	flex-shrink: 0;
+}
+
+/* Product page: its own row under "Add to cart", in classic and block themes. */
+.souk-tools-whatsapp--product {
+	display: flex;
+	width: 100%;
+	max-width: 22rem;
+	margin-top: 0.75em;
+	box-sizing: border-box;
+}
+
+/* Cart page: full width under "Proceed to checkout". */
+.souk-tools-whatsapp--cart {
+	display: flex;
+	width: 100%;
+	margin-top: 0.75em;
+	box-sizing: border-box;
+}

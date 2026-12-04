@@ -45,6 +45,8 @@ final class Souk_Tools_Plugin {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_settings_page' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SOUK_TOOLS_FILE ), array( $this, 'add_settings_link' ) );
+
+		( new Souk_Tools_WhatsApp_Button() )->register_hooks();
 	}
 
 	/**
