@@ -40,6 +40,156 @@ class Souk_Tools_Order_Meta {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'clear_slot_counts' ) );
 		add_action( 'woocommerce_trash_order', array( __CLASS__, 'clear_slot_counts' ) );
 		add_action( 'woocommerce_delete_order', array( __CLASS__, 'clear_slot_counts' ) );
+
+		// Admin order screen, under the shipping address.
+		add_action( 'woocommerce_admin_order_data_after_shipping_address', array( $this, 'render_admin_order_slot' ) );
+
+		// "Delivery" column in the orders list, with HPOS and with the old posts storage.
+		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this, 'add_orders_column' ) );
+		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'render_orders_column' ), 10, 2 );
+		add_filter( 'manage_edit-shop_order_columns', array( $this, 'add_orders_column' ) );
+		add_action( 'manage_shop_order_posts_custom_column', array( $this, 'render_orders_column' ), 10, 2 );
+
+		// E-mails sent to the customer and to the shop.
+		add_filter( 'woocommerce_email_order_meta_fields', array( $this, 'add_email_field' ), 10, 3 );
+
+		// Thank you page and My account > Orders, in classic and block themes.
+		add_action( 'woocommerce_order_details_after_order_table', array( $this, 'render_customer_order_slot' ) );
+	}
+
+	/**
+	 * Full text of an order's slot, for example "Monday 7 December 2026, 09:00 – 12:00".
+	 *
+	 * @param WC_Order $order Order.
+	 * @return string Empty when the order has no slot.
+	 */
+	public static function describe( $order ) {
+		$booking = self::get( $order );
+
+		if ( null === $booking ) {
+			return '';
+		}
+
+		/* translators: 1: date, for example "Monday 7 December 2026", 2: time slot, for example "09:00 – 12:00" */
+		return sprintf( __( '%1$s, %2$s', 'souk-tools' ), self::format_date( $booking['date'] ), self::format_slot( $booking['slot'] ) );
+	}
+
+	/**
+	 * Shows the slot on the admin order screen.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public function render_admin_order_slot( $order ) {
+		$booking = self::get( $order );
+
+		if ( null === $booking ) {
+			return;
+		}
+
+		printf(
+			'<p class="souk-tools-delivery-slot"><strong>%1$s</strong><br>%2$s<br>%3$s</p>',
+			esc_html__( 'Delivery slot:', 'souk-tools' ),
+			esc_html( self::format_date( $booking['date'] ) ),
+			esc_html( self::format_slot( $booking['slot'] ) )
+		);
+	}
+
+	/**
+	 * Adds a "Delivery" column after the order date.
+	 *
+	 * @param array<string, string> $columns Column id => title.
+	 * @return array<string, string>
+	 */
+	public function add_orders_column( $columns ) {
+		$new_columns = array();
+
+		foreach ( $columns as $id => $title ) {
+			$new_columns[ $id ] = $title;
+
+			if ( 'order_date' === $id ) {
+				$new_columns['souk_tools_delivery'] = __( 'Delivery', 'souk-tools' );
+			}
+		}
+
+		// No date column (another plugin removed it): add ours at the end.
+		if ( ! isset( $new_columns['souk_tools_delivery'] ) ) {
+			$new_columns['souk_tools_delivery'] = __( 'Delivery', 'souk-tools' );
+		}
+
+		return $new_columns;
+	}
+
+	/**
+	 * Fills the "Delivery" column.
+	 *
+	 * @param string       $column Column id.
+	 * @param WC_Order|int $order  Order with HPOS, post id with the old posts storage.
+	 */
+	public function render_orders_column( $column, $order ) {
+		if ( 'souk_tools_delivery' !== $column ) {
+			return;
+		}
+
+		$order   = $order instanceof WC_Order ? $order : wc_get_order( $order );
+		$booking = $order ? self::get( $order ) : null;
+
+		if ( null === $booking ) {
+			echo '&ndash;';
+			return;
+		}
+
+		$day = DateTimeImmutable::createFromFormat( '!Y-m-d', $booking['date'], wp_timezone() );
+
+		printf(
+			'<time datetime="%1$s">%2$s</time><br><small>%3$s</small>',
+			esc_attr( $booking['date'] ),
+			/* translators: Short date format for the orders list, see https://www.php.net/manual/datetime.format.php */
+			esc_html( $day ? wp_date( __( 'D j M', 'souk-tools' ), $day->getTimestamp() ) : $booking['date'] ),
+			esc_html( self::format_slot( $booking['slot'] ) )
+		);
+	}
+
+	/**
+	 * Adds the slot to the order details of WooCommerce e-mails (HTML and plain text).
+	 *
+	 * @param array    $fields        E-mail fields.
+	 * @param bool     $sent_to_admin True for e-mails sent to the shop.
+	 * @param WC_Order $order         Order.
+	 * @return array
+	 */
+	public function add_email_field( $fields, $sent_to_admin, $order ) {
+		if ( ! $order instanceof WC_Order ) {
+			return $fields;
+		}
+
+		$text = self::describe( $order );
+		if ( '' !== $text ) {
+			$fields['souk_tools_delivery'] = array(
+				'label' => __( 'Delivery slot', 'souk-tools' ),
+				'value' => $text,
+			);
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Shows the slot to the customer under the order table.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public function render_customer_order_slot( $order ) {
+		$text = self::describe( $order );
+
+		if ( '' === $text ) {
+			return;
+		}
+
+		printf(
+			'<section class="souk-tools-order-delivery"><h2>%1$s</h2><p>%2$s</p></section>',
+			esc_html__( 'Delivery slot', 'souk-tools' ),
+			esc_html( $text )
+		);
 	}
 
 	/**

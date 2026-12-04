@@ -306,10 +306,15 @@ class Souk_Tools_Delivery_Slots {
 	 * Registers the day and time fields in the block checkout, in the "order" area.
 	 *
 	 * WooCommerce shows registered fields on the order screens by itself. The plugin shows the
-	 * slot on its own (Souk_Tools_Order_Meta) for both checkouts, so that is turned off here.
+	 * slot on its own (Souk_Tools_Order_Meta) for both checkouts, so that is turned off here
+	 * (show_in_order_confirmation), and the fields are not registered on admin screens.
 	 */
 	public function register_block_fields() {
 		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
+			return;
+		}
+
+		if ( is_admin() && ! wp_doing_ajax() ) {
 			return;
 		}
 
