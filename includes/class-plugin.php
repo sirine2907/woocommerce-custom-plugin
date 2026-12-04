@@ -47,6 +47,8 @@ final class Souk_Tools_Plugin {
 		add_filter( 'plugin_action_links_' . plugin_basename( SOUK_TOOLS_FILE ), array( $this, 'add_settings_link' ) );
 
 		( new Souk_Tools_WhatsApp_Button() )->register_hooks();
+		( new Souk_Tools_Delivery_Slots() )->register_hooks();
+		( new Souk_Tools_Order_Meta() )->register_hooks();
 	}
 
 	/**

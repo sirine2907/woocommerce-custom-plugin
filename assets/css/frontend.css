@@ -48,3 +48,13 @@
 	margin-top: 0.75em;
 	box-sizing: border-box;
 }
+
+/* Souk Tools: delivery day and time on the classic checkout. */
+
+.souk-tools-delivery {
+	margin-top: 1.5em;
+}
+
+.souk-tools-delivery select {
+	width: 100%;
+}
