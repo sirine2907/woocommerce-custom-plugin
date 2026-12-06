@@ -35,6 +35,8 @@ final class Souk_Tools_Plugin {
 
 	/**
 	 * Hooks everything in. Does nothing when WooCommerce is not active.
+	 *
+	 * @return void
 	 */
 	private function init() {
 		if ( ! class_exists( 'WooCommerce' ) ) {
@@ -53,6 +55,8 @@ final class Souk_Tools_Plugin {
 
 	/**
 	 * Loads the plugin translations from languages/.
+	 *
+	 * @return void
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain( 'souk-tools', false, dirname( plugin_basename( SOUK_TOOLS_FILE ) ) . '/languages' );
@@ -64,8 +68,8 @@ final class Souk_Tools_Plugin {
 	 * The page class extends WC_Settings_Page, which only exists once WooCommerce has loaded
 	 * its admin code, so it is created here and not earlier.
 	 *
-	 * @param array $pages Settings pages.
-	 * @return array
+	 * @param WC_Settings_Page[] $pages Settings pages.
+	 * @return WC_Settings_Page[]
 	 */
 	public function add_settings_page( $pages ) {
 		$pages[] = new Souk_Tools_Settings_Page();
@@ -75,8 +79,8 @@ final class Souk_Tools_Plugin {
 	/**
 	 * Adds a "Settings" link under the plugin name on the Plugins screen.
 	 *
-	 * @param array $links Action links.
-	 * @return array
+	 * @param string[] $links Action links.
+	 * @return string[]
 	 */
 	public function add_settings_link( $links ) {
 		$url = admin_url( 'admin.php?page=wc-settings&tab=' . Souk_Tools_Settings_Page::ID );
@@ -88,6 +92,8 @@ final class Souk_Tools_Plugin {
 
 	/**
 	 * Shown in the admin when WooCommerce is missing.
+	 *
+	 * @return void
 	 */
 	public function missing_woocommerce_notice() {
 		if ( ! current_user_can( 'activate_plugins' ) ) {

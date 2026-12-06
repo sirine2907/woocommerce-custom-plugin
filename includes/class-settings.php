@@ -125,7 +125,7 @@ class Souk_Tools_Settings {
 	 * @return string
 	 */
 	public static function clean_phone_number( $number ) {
-		$digits = preg_replace( '/\D+/', '', (string) $number );
+		$digits = preg_replace( '/\D+/', '', (string) $number ) ?? '';
 
 		if ( str_starts_with( $digits, '00' ) ) {
 			$digits = substr( $digits, 2 );
@@ -145,8 +145,9 @@ class Souk_Tools_Settings {
 	 */
 	public static function parse_time_slots( $text ) {
 		$slots = array();
+		$lines = preg_split( '/\R/', (string) $text );
 
-		foreach ( preg_split( '/\R/', (string) $text ) as $line ) {
+		foreach ( false === $lines ? array() : $lines as $line ) {
 			// Accept "9:00 - 12:00", "09h00-12h00" and an en dash between the two times.
 			if ( ! preg_match( '/^\s*(\d{1,2})[:hH](\d{2})\s*[-–]\s*(\d{1,2})[:hH](\d{2})\s*$/u', $line, $parts ) ) {
 				continue;
@@ -176,8 +177,9 @@ class Souk_Tools_Settings {
 	 */
 	public static function parse_dates( $text ) {
 		$dates = array();
+		$lines = preg_split( '/\R/', (string) $text );
 
-		foreach ( preg_split( '/\R/', (string) $text ) as $line ) {
+		foreach ( false === $lines ? array() : $lines as $line ) {
 			$line = trim( $line );
 
 			if ( self::is_date( $line ) ) {

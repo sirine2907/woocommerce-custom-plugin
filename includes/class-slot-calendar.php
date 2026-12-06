@@ -97,9 +97,9 @@ class Souk_Tools_Slot_Calendar {
 	/**
 	 * Sets up the calendar.
 	 *
-	 * @param array             $config       Settings, see Souk_Tools_Settings::slot_config().
-	 * @param DateTimeImmutable $now          Current time in the shop's time zone.
-	 * @param callable          $count_orders fn( string $date ): array<string, int> orders per slot.
+	 * @param array<string, mixed> $config       Settings, see Souk_Tools_Settings::slot_config().
+	 * @param DateTimeImmutable    $now          Current time in the shop's time zone.
+	 * @param callable             $count_orders fn( string $date ): array<string, int> orders per slot.
 	 */
 	public function __construct( array $config, DateTimeImmutable $now, callable $count_orders ) {
 		$this->slots            = array_values( $config['times'] ?? array() );

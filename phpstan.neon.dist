@@ -1,0 +1,17 @@
+# Static analysis. Run with "composer analyse".
+# WordPress stubs come from szepeviktor/phpstan-wordpress (loaded by phpstan/extension-installer),
+# WooCommerce stubs from php-stubs/woocommerce-stubs.
+parameters:
+	level: 8
+	phpVersion: 80100
+	paths:
+		- souk-tools.php
+		- uninstall.php
+		- includes
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	# WordPress and WooCommerce docblocks promise more than the code does (WC()->cart is null
+	# outside the front end, filters can pass anything), so the plugin keeps its guard checks.
+	treatPhpDocTypesAsCertain: false

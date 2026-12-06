@@ -39,7 +39,7 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Sections shown as links under the tab title.
 	 *
-	 * @return array
+	 * @return array<string, string> Section id => title.
 	 */
 	protected function get_own_sections() {
 		return array(
@@ -51,7 +51,7 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * WhatsApp section fields.
 	 *
-	 * @return array
+	 * @return array<int, array<string, mixed>>
 	 */
 	protected function get_settings_for_default_section() {
 		$p = Souk_Tools_Settings::PREFIX;
@@ -127,7 +127,7 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Delivery slots section fields.
 	 *
-	 * @return array
+	 * @return array<int, array<string, mixed>>
 	 */
 	protected function get_settings_for_delivery_section() {
 		global $wp_locale;
@@ -235,9 +235,9 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Saves the WhatsApp number as digits only, and warns when it looks wrong.
 	 *
-	 * @param mixed $value     Value after WooCommerce's own cleaning.
-	 * @param array $option    Field definition.
-	 * @param mixed $raw_value Value as posted.
+	 * @param mixed                $value     Value after WooCommerce's own cleaning.
+	 * @param array<string, mixed> $option    Field definition.
+	 * @param mixed                $raw_value Value as posted.
 	 * @return string
 	 */
 	public function sanitize_phone_number( $value, $option, $raw_value ) {
@@ -254,9 +254,9 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Keeps only valid time slots, one per line.
 	 *
-	 * @param mixed $value     Value after WooCommerce's own cleaning.
-	 * @param array $option    Field definition.
-	 * @param mixed $raw_value Value as posted.
+	 * @param mixed                $value     Value after WooCommerce's own cleaning.
+	 * @param array<string, mixed> $option    Field definition.
+	 * @param mixed                $raw_value Value as posted.
 	 * @return string
 	 */
 	public function sanitize_time_slots( $value, $option, $raw_value ) {
@@ -276,9 +276,9 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Keeps only valid closed dates, one per line.
 	 *
-	 * @param mixed $value     Value after WooCommerce's own cleaning.
-	 * @param array $option    Field definition.
-	 * @param mixed $raw_value Value as posted.
+	 * @param mixed                $value     Value after WooCommerce's own cleaning.
+	 * @param array<string, mixed> $option    Field definition.
+	 * @param mixed                $raw_value Value as posted.
 	 * @return string
 	 */
 	public function sanitize_blocked_dates( $value, $option, $raw_value ) {
@@ -294,9 +294,9 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	/**
 	 * Keeps the cut-off time if it is a valid HH:MM time, otherwise puts back the default.
 	 *
-	 * @param mixed $value     Value after WooCommerce's own cleaning.
-	 * @param array $option    Field definition.
-	 * @param mixed $raw_value Value as posted.
+	 * @param mixed                $value     Value after WooCommerce's own cleaning.
+	 * @param array<string, mixed> $option    Field definition.
+	 * @param mixed                $raw_value Value as posted.
 	 * @return string
 	 */
 	public function sanitize_cutoff( $value, $option, $raw_value ) {
@@ -318,6 +318,8 @@ class Souk_Tools_Settings_Page extends WC_Settings_Page {
 	 * @return int
 	 */
 	private function count_filled_lines( $text ) {
-		return count( array_filter( array_map( 'trim', preg_split( '/\R/', $text ) ) ) );
+		$lines = preg_split( '/\R/', $text );
+
+		return $lines ? count( array_filter( array_map( 'trim', $lines ) ) ) : 0;
 	}
 }

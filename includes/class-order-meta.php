@@ -32,6 +32,8 @@ class Souk_Tools_Order_Meta {
 
 	/**
 	 * Hooks the cache clean-up into order changes.
+	 *
+	 * @return void
 	 */
 	public function register_hooks() {
 		// Any order change can free or take a slot (new order, cancelled, deleted...).
@@ -78,6 +80,7 @@ class Souk_Tools_Order_Meta {
 	 * Shows the slot on the admin order screen.
 	 *
 	 * @param WC_Order $order Order.
+	 * @return void
 	 */
 	public function render_admin_order_slot( $order ) {
 		$booking = self::get( $order );
@@ -124,14 +127,16 @@ class Souk_Tools_Order_Meta {
 	 *
 	 * @param string       $column Column id.
 	 * @param WC_Order|int $order  Order with HPOS, post id with the old posts storage.
+	 * @return void
 	 */
 	public function render_orders_column( $column, $order ) {
 		if ( 'souk_tools_delivery' !== $column ) {
 			return;
 		}
 
+		// wc_get_order() can also return a refund, which has no slot.
 		$order   = $order instanceof WC_Order ? $order : wc_get_order( $order );
-		$booking = $order ? self::get( $order ) : null;
+		$booking = $order instanceof WC_Order ? self::get( $order ) : null;
 
 		if ( null === $booking ) {
 			echo '&ndash;';
@@ -139,12 +144,13 @@ class Souk_Tools_Order_Meta {
 		}
 
 		$day = DateTimeImmutable::createFromFormat( '!Y-m-d', $booking['date'], wp_timezone() );
+		/* translators: Short date format for the orders list, see https://www.php.net/manual/datetime.format.php */
+		$label = $day ? wp_date( __( 'D j M', 'souk-tools' ), $day->getTimestamp() ) : false;
 
 		printf(
 			'<time datetime="%1$s">%2$s</time><br><small>%3$s</small>',
 			esc_attr( $booking['date'] ),
-			/* translators: Short date format for the orders list, see https://www.php.net/manual/datetime.format.php */
-			esc_html( $day ? wp_date( __( 'D j M', 'souk-tools' ), $day->getTimestamp() ) : $booking['date'] ),
+			esc_html( false === $label ? $booking['date'] : $label ),
 			esc_html( self::format_slot( $booking['slot'] ) )
 		);
 	}
@@ -152,10 +158,10 @@ class Souk_Tools_Order_Meta {
 	/**
 	 * Adds the slot to the order details of WooCommerce e-mails (HTML and plain text).
 	 *
-	 * @param array    $fields        E-mail fields.
-	 * @param bool     $sent_to_admin True for e-mails sent to the shop.
-	 * @param WC_Order $order         Order.
-	 * @return array
+	 * @param array<string, mixed> $fields        E-mail fields, id => array( label, value ).
+	 * @param bool                 $sent_to_admin True for e-mails sent to the shop.
+	 * @param WC_Order             $order         Order.
+	 * @return array<string, mixed>
 	 */
 	public function add_email_field( $fields, $sent_to_admin, $order ) {
 		if ( ! $order instanceof WC_Order ) {
@@ -177,6 +183,7 @@ class Souk_Tools_Order_Meta {
 	 * Shows the slot to the customer under the order table.
 	 *
 	 * @param WC_Order $order Order.
+	 * @return void
 	 */
 	public function render_customer_order_slot( $order ) {
 		$text = self::describe( $order );
@@ -198,6 +205,7 @@ class Souk_Tools_Order_Meta {
 	 * @param WC_Order $order Order.
 	 * @param string   $date  Date, "YYYY-MM-DD".
 	 * @param string   $slot  Slot, "HH:MM-HH:MM".
+	 * @return void
 	 */
 	public static function set( $order, $date, $slot ) {
 		$order->update_meta_data( self::DATE_KEY, $date );
@@ -278,6 +286,11 @@ class Souk_Tools_Order_Meta {
 		);
 		// phpcs:enable
 
+		// wc_get_orders() only returns an object when asked for pages, which this query does not do.
+		if ( ! is_array( $orders ) ) {
+			return array();
+		}
+
 		$counts = array();
 		foreach ( $orders as $order ) {
 			$booking = self::get( $order );
@@ -302,6 +315,8 @@ class Souk_Tools_Order_Meta {
 
 	/**
 	 * Forgets the cached counts. They are counted again the next time they are needed.
+	 *
+	 * @return void
 	 */
 	public static function clear_slot_counts() {
 		delete_transient( self::COUNTS_TRANSIENT );
@@ -321,7 +336,9 @@ class Souk_Tools_Order_Meta {
 		}
 
 		/* translators: Date format for the delivery day, see https://www.php.net/manual/datetime.format.php */
-		return wp_date( __( 'l j F Y', 'souk-tools' ), $day->getTimestamp() );
+		$label = wp_date( __( 'l j F Y', 'souk-tools' ), $day->getTimestamp() );
+
+		return false === $label ? (string) $date : $label;
 	}
 
 	/**

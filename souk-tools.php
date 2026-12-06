@@ -33,6 +33,7 @@ define( 'SOUK_TOOLS_URL', plugin_dir_url( __FILE__ ) );
  * WordPress file naming rules.
  *
  * @param string $class_name Class being loaded.
+ * @return void
  */
 function souk_tools_autoload( $class_name ) {
 	if ( 0 !== strpos( $class_name, 'Souk_Tools_' ) ) {
@@ -59,4 +60,12 @@ add_action(
 	}
 );
 
-add_action( 'plugins_loaded', array( 'Souk_Tools_Plugin', 'instance' ) );
+/**
+ * Starts the plugin once all plugins are loaded, so WooCommerce is there.
+ *
+ * @return void
+ */
+function souk_tools_init() {
+	Souk_Tools_Plugin::instance();
+}
+add_action( 'plugins_loaded', 'souk_tools_init' );

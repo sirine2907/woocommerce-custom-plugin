@@ -29,6 +29,8 @@ class Souk_Tools_WhatsApp_Button {
 
 	/**
 	 * Hooks the button into the product and cart pages.
+	 *
+	 * @return void
 	 */
 	public function register_hooks() {
 		add_action( 'woocommerce_after_add_to_cart_button', array( $this, 'render_product_button' ) );
@@ -150,6 +152,8 @@ class Souk_Tools_WhatsApp_Button {
 
 	/**
 	 * Prints the button next to "Add to cart" on a product page.
+	 *
+	 * @return void
 	 */
 	public function render_product_button() {
 		global $product;
@@ -168,6 +172,8 @@ class Souk_Tools_WhatsApp_Button {
 
 	/**
 	 * Prints the button under "Proceed to checkout" on the classic cart page.
+	 *
+	 * @return void
 	 */
 	public function render_cart_button() {
 		if ( $this->should_show_on_cart() ) {
@@ -205,6 +211,8 @@ class Souk_Tools_WhatsApp_Button {
 	 * Handles ?souk-tools-whatsapp=product|cart: writes the message and sends the visitor to WhatsApp.
 	 *
 	 * This only reads the product or the cart and changes nothing, so it needs no nonce.
+	 *
+	 * @return void
 	 */
 	public function maybe_redirect_to_whatsapp() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only link, see above.
@@ -244,6 +252,7 @@ class Souk_Tools_WhatsApp_Button {
 	 * line break and is safe to send as it is.
 	 *
 	 * @param string $url wa.me link.
+	 * @return void
 	 */
 	private function redirect_to_whatsapp( $url ) {
 		if ( ! str_starts_with( $url, 'https://wa.me/' ) || preg_match( '/[\r\n]/', $url ) ) {
@@ -332,6 +341,8 @@ class Souk_Tools_WhatsApp_Button {
 
 	/**
 	 * Loads the button style, and the product page script.
+	 *
+	 * @return void
 	 */
 	public function enqueue_assets() {
 		if ( ! $this->is_ready() || ! ( is_product() || is_cart() ) ) {

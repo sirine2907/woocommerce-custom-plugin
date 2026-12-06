@@ -41,6 +41,8 @@ class Souk_Tools_Delivery_Slots {
 
 	/**
 	 * Hooks the fields into both checkouts, when the feature is switched on.
+	 *
+	 * @return void
 	 */
 	public function register_hooks() {
 		if ( ! Souk_Tools_Settings::is_on( 'slots_enabled' ) ) {
@@ -98,8 +100,15 @@ class Souk_Tools_Delivery_Slots {
 
 		foreach ( $this->calendar()->get_available_dates() as $date ) {
 			$day = DateTimeImmutable::createFromFormat( '!Y-m-d', $date, wp_timezone() );
+			if ( ! $day ) {
+				continue;
+			}
+
 			/* translators: Date format for the delivery day list, see https://www.php.net/manual/datetime.format.php */
 			$label = wp_date( __( 'l j F', 'souk-tools' ), $day->getTimestamp() );
+			if ( false === $label ) {
+				$label = $date;
+			}
 
 			if ( $date === $today ) {
 				/* translators: %s: date, for example "Friday 4 December". */
@@ -189,6 +198,7 @@ class Souk_Tools_Delivery_Slots {
 	 * Prints the day and time fields after the order notes.
 	 *
 	 * @param WC_Checkout $checkout Checkout object.
+	 * @return void
 	 */
 	public function render_classic_fields( $checkout ) {
 		echo '<div class="souk-tools-delivery" id="souk-tools-delivery">';
@@ -243,8 +253,9 @@ class Souk_Tools_Delivery_Slots {
 	/**
 	 * Blocks the classic checkout when the chosen slot cannot be booked.
 	 *
-	 * @param array    $data   Posted checkout data.
-	 * @param WP_Error $errors Checkout errors.
+	 * @param array<string, mixed> $data   Posted checkout data.
+	 * @param WP_Error             $errors Checkout errors.
+	 * @return void
 	 */
 	public function validate_classic_fields( $data, $errors ) {
 		list( $date, $slot ) = $this->get_posted_choice();
@@ -259,6 +270,7 @@ class Souk_Tools_Delivery_Slots {
 	 * Saves the classic checkout choice on the new order.
 	 *
 	 * @param WC_Order $order Order being created, saved by WooCommerce right after.
+	 * @return void
 	 */
 	public function save_classic_fields( $order ) {
 		list( $date, $slot ) = $this->get_posted_choice();
@@ -270,6 +282,8 @@ class Souk_Tools_Delivery_Slots {
 
 	/**
 	 * Loads the script that greys out full times, on both checkouts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_checkout_script() {
 		if ( ! is_checkout() || is_wc_endpoint_url() ) {
@@ -308,6 +322,8 @@ class Souk_Tools_Delivery_Slots {
 	 * WooCommerce shows registered fields on the order screens by itself. The plugin shows the
 	 * slot on its own (Souk_Tools_Order_Meta) for both checkouts, so that is turned off here
 	 * (show_in_order_confirmation), and the fields are not registered on admin screens.
+	 *
+	 * @return void
 	 */
 	public function register_block_fields() {
 		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
@@ -374,8 +390,9 @@ class Souk_Tools_Delivery_Slots {
 	/**
 	 * Checks the block checkout choice when the order is placed.
 	 *
-	 * @param WP_Error $errors Errors to add to.
-	 * @param array    $fields Field id => value, for the "order" area.
+	 * @param WP_Error              $errors Errors to add to.
+	 * @param array<string, string> $fields Field id => value, for the "order" area.
+	 * @return void
 	 */
 	public function validate_block_fields( $errors, $fields ) {
 		// WooCommerce also runs this hook when the checkout saves a draft (PUT request) while
@@ -402,6 +419,7 @@ class Souk_Tools_Delivery_Slots {
 	 * @param mixed   $value     Field value.
 	 * @param string  $group     Field group.
 	 * @param WC_Data $wc_object Order or customer the value is saved on.
+	 * @return void
 	 */
 	public function save_block_field( $key, $value, $group, $wc_object ) {
 		if ( ! $wc_object instanceof WC_Order ) {
