@@ -1,0 +1,36 @@
+name: Release
+
+# Push a tag such as v1.0.0 to publish a GitHub release with the plugin zip.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the tag matches the plugin version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "Version:           $version$" souk-tools.php
+          grep -q "Stable tag: $version$" readme.txt
+
+      - name: Build souk-tools.zip
+        # Dev files are left out by the export-ignore rules in .gitattributes.
+        run: git archive --format=zip --prefix=souk-tools/ -o souk-tools.zip "$GITHUB_REF_NAME"
+
+      - name: Take the release notes from the readme.txt changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="= $version =" '$0 == v { found = 1; next } found && /^= / { exit } found && NF' readme.txt > notes.md
+          test -s notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" souk-tools.zip --title "Souk Tools ${GITHUB_REF_NAME#v}" --notes-file notes.md
