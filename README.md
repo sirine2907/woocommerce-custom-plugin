@@ -154,7 +154,7 @@ assets/                         button style and the two small scripts
 languages/                      .pot, French and Arabic translations
 tests/unit/                     PHPUnit, no WordPress
 tests/integration/              PHPUnit with the WordPress test suite and WooCommerce
-docs/                           project brief and the README screenshots
+docs/screenshots/               the README screenshots
 ```
 
 ## License
