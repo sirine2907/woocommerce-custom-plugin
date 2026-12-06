@@ -1,0 +1,415 @@
+# Copyright (C) 2026 Sirine Ayadi
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Souk Tools 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/sirine2907/woocommerce-custom-plugin/issues\n"
+"POT-Creation-Date: 2026-12-06T09:53:51+00:00\n"
+"PO-Revision-Date: 2026-12-06T09:53:51+00:00\n"
+"Last-Translator: Sirine Ayadi\n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: souk-tools\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: souk-tools.php includes/class-settings-page.php:28
+msgid "Souk Tools"
+msgstr "Souk Tools"
+
+#. Plugin URI of the plugin
+#: souk-tools.php
+msgid "https://github.com/sirine2907/woocommerce-custom-plugin"
+msgstr "https://github.com/sirine2907/woocommerce-custom-plugin"
+
+#. Description of the plugin
+#: souk-tools.php
+msgid ""
+"WhatsApp order button and delivery date/time slots for WooCommerce shops."
+msgstr ""
+"Bouton de commande WhatsApp et créneaux de livraison (jour et heure) pour "
+"les boutiques WooCommerce."
+
+#. Author of the plugin
+#: souk-tools.php
+msgid "Sirine Ayadi"
+msgstr "Sirine Ayadi"
+
+#. Author URI of the plugin
+#: souk-tools.php
+msgid "https://github.com/sirine2907"
+msgstr "https://github.com/sirine2907"
+
+#. translators: Date format for the delivery day list, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-delivery-slots.php:108
+msgid "l j F"
+msgstr "l j F"
+
+#. translators: %s: date, for example "Friday 4 December".
+#: includes/class-delivery-slots.php:115
+#, php-format
+msgid "Today, %s"
+msgstr "Aujourd’hui, %s"
+
+#. translators: %s: date, for example "Saturday 5 December".
+#: includes/class-delivery-slots.php:118
+#, php-format
+msgid "Tomorrow, %s"
+msgstr "Demain, %s"
+
+#: includes/class-delivery-slots.php:155 includes/class-delivery-slots.php:208
+msgid ""
+"Sorry, there are no delivery slots left at the moment. Please contact us to "
+"arrange your delivery."
+msgstr ""
+"Désolé, il n’y a plus de créneau de livraison disponible pour le moment. "
+"Contactez-nous pour organiser votre livraison."
+
+#: includes/class-delivery-slots.php:167
+msgid "Please choose a delivery day and a delivery time."
+msgstr "Veuillez choisir un jour et une heure de livraison."
+
+#. translators: %s: date
+#: includes/class-delivery-slots.php:171
+#, php-format
+msgid "We do not deliver on %s. Please choose another day."
+msgstr "Nous ne livrons pas le %s. Veuillez choisir un autre jour."
+
+#. translators: %s: date
+#: includes/class-delivery-slots.php:175
+#, php-format
+msgid "It is too late to order for delivery on %s. Please choose another day."
+msgstr ""
+"Il est trop tard pour commander une livraison le %s. Veuillez choisir un "
+"autre jour."
+
+#. translators: %s: time slot, for example "09:00 – 12:00"
+#: includes/class-delivery-slots.php:179
+#, php-format
+msgid ""
+"The %s delivery time has already started today. Please choose a later time."
+msgstr ""
+"Le créneau %s a déjà commencé aujourd’hui. Veuillez choisir un créneau plus "
+"tard."
+
+#. translators: 1: time slot, for example "09:00 – 12:00", 2: date
+#: includes/class-delivery-slots.php:183
+#, php-format
+msgid ""
+"The %1$s delivery time on %2$s is full. Please choose another time or day."
+msgstr ""
+"Le créneau %1$s du %2$s est complet. Veuillez choisir une autre heure ou un "
+"autre jour."
+
+#: includes/class-delivery-slots.php:186
+msgid "Please choose one of the delivery times in the list."
+msgstr "Veuillez choisir l’un des créneaux de la liste."
+
+#: includes/class-delivery-slots.php:189
+msgid "Please choose one of the delivery days in the list."
+msgstr "Veuillez choisir l’un des jours de livraison de la liste."
+
+#: includes/class-delivery-slots.php:205 includes/class-order-meta.php:113
+#: includes/class-order-meta.php:119
+msgid "Delivery"
+msgstr "Livraison"
+
+#: includes/class-delivery-slots.php:216 includes/class-delivery-slots.php:347
+msgid "Delivery day"
+msgstr "Jour de livraison"
+
+#: includes/class-delivery-slots.php:218
+msgid "Choose a day"
+msgstr "Choisissez un jour"
+
+#: includes/class-delivery-slots.php:227 includes/class-delivery-slots.php:360
+msgid "Delivery time"
+msgstr "Heure de livraison"
+
+#: includes/class-delivery-slots.php:229
+msgid "Choose a time"
+msgstr "Choisissez une heure"
+
+#. translators: Added after a delivery time that cannot be chosen any more.
+#: includes/class-delivery-slots.php:310
+msgid "(not available)"
+msgstr "(indisponible)"
+
+#: includes/class-delivery-slots.php:348
+msgid "Delivery day (optional)"
+msgstr "Jour de livraison (facultatif)"
+
+#: includes/class-delivery-slots.php:361
+msgid "Delivery time (optional)"
+msgstr "Heure de livraison (facultatif)"
+
+#. translators: 1: date, for example "Monday 7 December 2026", 2: time slot,
+#. for example "09:00 – 12:00"
+#: includes/class-order-meta.php:76
+#, php-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#: includes/class-order-meta.php:94
+msgid "Delivery slot:"
+msgstr "Créneau de livraison :"
+
+#. translators: Short date format for the orders list, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-order-meta.php:148
+msgid "D j M"
+msgstr "D j M"
+
+#: includes/class-order-meta.php:174 includes/class-order-meta.php:197
+msgid "Delivery slot"
+msgstr "Créneau de livraison"
+
+#. translators: Date format for the delivery day, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-order-meta.php:339
+msgid "l j F Y"
+msgstr "l j F Y"
+
+#: includes/class-plugin.php:88
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-plugin.php:104
+msgid "Souk Tools needs WooCommerce to be installed and active."
+msgstr "Souk Tools a besoin que WooCommerce soit installé et activé."
+
+#: includes/class-settings-page.php:46
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: includes/class-settings-page.php:47 includes/class-settings-page.php:150
+msgid "Delivery slots"
+msgstr "Créneaux de livraison"
+
+#: includes/class-settings-page.php:63
+msgid "WhatsApp order button"
+msgstr "Bouton de commande WhatsApp"
+
+#: includes/class-settings-page.php:64
+msgid ""
+"Customers tap the button and WhatsApp opens with their order already "
+"written. You receive the message on the number below."
+msgstr ""
+"Le client touche le bouton et WhatsApp s’ouvre avec sa commande déjà écrite."
+" Vous recevez le message sur le numéro ci-dessous."
+
+#: includes/class-settings-page.php:69 includes/class-settings-page.php:156
+msgid "Enable"
+msgstr "Activer"
+
+#: includes/class-settings-page.php:70
+msgid "Show the WhatsApp order button"
+msgstr "Afficher le bouton de commande WhatsApp"
+
+#: includes/class-settings-page.php:76
+msgid "WhatsApp number"
+msgstr "Numéro WhatsApp"
+
+#: includes/class-settings-page.php:77
+msgid ""
+"International format with the country code, for example +216 20 123 456."
+msgstr ""
+"Format international avec l’indicatif du pays, par exemple +216 20 123 456."
+
+#: includes/class-settings-page.php:84
+msgid "Button text"
+msgstr "Texte du bouton"
+
+#: includes/class-settings-page.php:90
+msgid "Show on"
+msgstr "Afficher sur"
+
+#: includes/class-settings-page.php:91
+msgid "Product pages"
+msgstr "Pages produit"
+
+#: includes/class-settings-page.php:98
+msgid "Cart page"
+msgstr "Page panier"
+
+#: includes/class-settings-page.php:105
+msgid "Product page message"
+msgstr "Message de la page produit"
+
+#: includes/class-settings-page.php:106
+msgid ""
+"You can use {product}, {quantity}, {price} (one item), {total} (price x "
+"quantity), {url} and {site}."
+msgstr ""
+"Vous pouvez utiliser {product}, {quantity}, {price} (un article), {total} "
+"(prix x quantité), {url} et {site}."
+
+#: includes/class-settings-page.php:114
+msgid "Cart page message"
+msgstr "Message de la page panier"
+
+#: includes/class-settings-page.php:115
+msgid ""
+"You can use {items}, {total} and {site}. {items} lists every product with "
+"its quantity and price."
+msgstr ""
+"Vous pouvez utiliser {items}, {total} et {site}. {items} liste chaque "
+"produit avec sa quantité et son prix."
+
+#: includes/class-settings-page.php:151
+msgid ""
+"Customers choose a delivery day and a time slot at checkout. Full slots, "
+"closed days and past times are never offered, and the choice is checked "
+"again when the order is placed."
+msgstr ""
+"Le client choisit un jour et un créneau de livraison au moment de commander."
+" Les créneaux complets, les jours de fermeture et les heures passées ne sont"
+" jamais proposés, et le choix est vérifié à nouveau quand la commande est "
+"passée."
+
+#: includes/class-settings-page.php:157
+msgid "Ask for a delivery day and time at checkout"
+msgstr "Demander un jour et une heure de livraison à la commande"
+
+#: includes/class-settings-page.php:163
+msgid "Required"
+msgstr "Obligatoire"
+
+#: includes/class-settings-page.php:164
+msgid "Customers must choose a slot to place the order"
+msgstr "Le client doit choisir un créneau pour passer commande"
+
+#: includes/class-settings-page.php:170
+msgid "Time slots"
+msgstr "Créneaux horaires"
+
+#: includes/class-settings-page.php:171
+msgid "One slot per line, for example 09:00-12:00."
+msgstr "Un créneau par ligne, par exemple 09:00-12:00."
+
+#: includes/class-settings-page.php:179
+msgid "Orders per slot"
+msgstr "Commandes par créneau"
+
+#: includes/class-settings-page.php:180
+msgid "A slot is full after this many orders. 0 means no limit."
+msgstr ""
+"Un créneau est complet après ce nombre de commandes. 0 veut dire sans "
+"limite."
+
+#: includes/class-settings-page.php:191
+msgid "Days shown"
+msgstr "Jours proposés"
+
+#: includes/class-settings-page.php:192
+msgid "How many open days customers can choose from."
+msgstr "Nombre de jours d’ouverture parmi lesquels le client peut choisir."
+
+#: includes/class-settings-page.php:204
+msgid "Same-day cut-off"
+msgstr "Heure limite pour le jour même"
+
+#: includes/class-settings-page.php:205
+msgid ""
+"Orders placed before this time can be delivered today. After it, the first "
+"day offered is the next open day."
+msgstr ""
+"Les commandes passées avant cette heure peuvent être livrées le jour même. "
+"Après, le premier jour proposé est le jour d’ouverture suivant."
+
+#: includes/class-settings-page.php:213
+msgid "Closed days"
+msgstr "Jours de fermeture"
+
+#: includes/class-settings-page.php:214
+msgid "No deliveries on these days of the week."
+msgstr "Pas de livraison ces jours de la semaine."
+
+#: includes/class-settings-page.php:222
+msgid "Closed dates"
+msgstr "Dates de fermeture"
+
+#: includes/class-settings-page.php:223
+msgid ""
+"Holidays and other days off. One date per line, for example 2027-03-20."
+msgstr ""
+"Jours fériés et autres congés. Une date par ligne, par exemple 2027-03-20."
+
+#: includes/class-settings-page.php:248
+msgid ""
+"The WhatsApp number does not look right. Use the international format with "
+"the country code, for example +216 20 123 456."
+msgstr ""
+"Le numéro WhatsApp semble incorrect. Utilisez le format international avec "
+"l’indicatif du pays, par exemple +216 20 123 456."
+
+#: includes/class-settings-page.php:266
+msgid ""
+"Some time slots were removed because they were not written as HH:MM-HH:MM, "
+"ended before they started, or were repeated."
+msgstr ""
+"Certains créneaux ont été retirés car ils n’étaient pas écrits HH:MM-HH:MM, "
+"finissaient avant de commencer ou étaient en double."
+
+#: includes/class-settings-page.php:270
+msgid ""
+"Add at least one time slot, or customers will not be able to choose a "
+"delivery time."
+msgstr ""
+"Ajoutez au moins un créneau, sinon le client ne pourra pas choisir d’heure "
+"de livraison."
+
+#: includes/class-settings-page.php:288
+msgid ""
+"Some closed dates were removed because they were not real dates written as "
+"YYYY-MM-DD, or were repeated."
+msgstr ""
+"Certaines dates de fermeture ont été retirées car ce n’étaient pas de vraies"
+" dates au format AAAA-MM-JJ, ou elles étaient en double."
+
+#: includes/class-settings-page.php:309
+msgid ""
+"The same-day cut-off must be a time such as 12:00. The default time was "
+"saved instead."
+msgstr ""
+"L’heure limite pour le jour même doit être une heure comme 12:00. L’heure "
+"par défaut a été enregistrée à la place."
+
+#: includes/class-settings.php:57
+msgid "Order on WhatsApp"
+msgstr "Commander sur WhatsApp"
+
+#. translators: Default WhatsApp message. Keep the words in {braces}, they are
+#. replaced by the order details.
+#: includes/class-settings.php:61
+msgid ""
+"Hello {site}, I would like to order:\n"
+"{quantity} x {product} ({price} each)\n"
+"Total: {total}\n"
+"{url}"
+msgstr ""
+"Bonjour {site}, je voudrais commander :\n"
+"{quantity} x {product} ({price} l’unité)\n"
+"Total : {total}\n"
+"{url}"
+
+#. translators: Default WhatsApp message. Keep the words in {braces}, they are
+#. replaced by the order details.
+#: includes/class-settings.php:65
+msgid ""
+"Hello {site}, I would like to order:\n"
+"{items}\n"
+"Total: {total}"
+msgstr ""
+"Bonjour {site}, je voudrais commander :\n"
+"{items}\n"
+"Total : {total}"
+
+#: includes/class-whatsapp-button.php:368
+msgid "Please choose the product options first."
+msgstr "Veuillez d’abord choisir les options du produit."

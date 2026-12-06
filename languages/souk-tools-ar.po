@@ -1,0 +1,400 @@
+# Copyright (C) 2026 Sirine Ayadi
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Souk Tools 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/sirine2907/woocommerce-custom-plugin/issues\n"
+"POT-Creation-Date: 2026-12-06T09:53:51+00:00\n"
+"PO-Revision-Date: 2026-12-06T09:53:51+00:00\n"
+"Last-Translator: Sirine Ayadi\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
+"X-Domain: souk-tools\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: souk-tools.php includes/class-settings-page.php:28
+msgid "Souk Tools"
+msgstr "Souk Tools"
+
+#. Plugin URI of the plugin
+#: souk-tools.php
+msgid "https://github.com/sirine2907/woocommerce-custom-plugin"
+msgstr "https://github.com/sirine2907/woocommerce-custom-plugin"
+
+#. Description of the plugin
+#: souk-tools.php
+msgid ""
+"WhatsApp order button and delivery date/time slots for WooCommerce shops."
+msgstr ""
+"زر الطلب عبر واتساب ومواعيد التوصيل (اليوم والساعة) لمتاجر WooCommerce."
+
+#. Author of the plugin
+#: souk-tools.php
+msgid "Sirine Ayadi"
+msgstr "Sirine Ayadi"
+
+#. Author URI of the plugin
+#: souk-tools.php
+msgid "https://github.com/sirine2907"
+msgstr "https://github.com/sirine2907"
+
+#. translators: Date format for the delivery day list, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-delivery-slots.php:108
+msgid "l j F"
+msgstr "l j F"
+
+#. translators: %s: date, for example "Friday 4 December".
+#: includes/class-delivery-slots.php:115
+#, php-format
+msgid "Today, %s"
+msgstr "اليوم، %s"
+
+#. translators: %s: date, for example "Saturday 5 December".
+#: includes/class-delivery-slots.php:118
+#, php-format
+msgid "Tomorrow, %s"
+msgstr "غدًا، %s"
+
+#: includes/class-delivery-slots.php:155 includes/class-delivery-slots.php:208
+msgid ""
+"Sorry, there are no delivery slots left at the moment. Please contact us to "
+"arrange your delivery."
+msgstr ""
+"عذرًا، لا توجد مواعيد توصيل متاحة حاليًا. يرجى التواصل معنا لترتيب التوصيل."
+
+#: includes/class-delivery-slots.php:167
+msgid "Please choose a delivery day and a delivery time."
+msgstr "يرجى اختيار يوم التوصيل ووقته."
+
+#. translators: %s: date
+#: includes/class-delivery-slots.php:171
+#, php-format
+msgid "We do not deliver on %s. Please choose another day."
+msgstr "لا نقوم بالتوصيل يوم %s. يرجى اختيار يوم آخر."
+
+#. translators: %s: date
+#: includes/class-delivery-slots.php:175
+#, php-format
+msgid "It is too late to order for delivery on %s. Please choose another day."
+msgstr "فات أوان الطلب للتوصيل يوم %s. يرجى اختيار يوم آخر."
+
+#. translators: %s: time slot, for example "09:00 – 12:00"
+#: includes/class-delivery-slots.php:179
+#, php-format
+msgid ""
+"The %s delivery time has already started today. Please choose a later time."
+msgstr "بدأ موعد التوصيل %s اليوم بالفعل. يرجى اختيار وقت لاحق."
+
+#. translators: 1: time slot, for example "09:00 – 12:00", 2: date
+#: includes/class-delivery-slots.php:183
+#, php-format
+msgid ""
+"The %1$s delivery time on %2$s is full. Please choose another time or day."
+msgstr "موعد التوصيل %1$s يوم %2$s ممتلئ. يرجى اختيار وقت أو يوم آخر."
+
+#: includes/class-delivery-slots.php:186
+msgid "Please choose one of the delivery times in the list."
+msgstr "يرجى اختيار أحد أوقات التوصيل من القائمة."
+
+#: includes/class-delivery-slots.php:189
+msgid "Please choose one of the delivery days in the list."
+msgstr "يرجى اختيار أحد أيام التوصيل من القائمة."
+
+#: includes/class-delivery-slots.php:205 includes/class-order-meta.php:113
+#: includes/class-order-meta.php:119
+msgid "Delivery"
+msgstr "التوصيل"
+
+#: includes/class-delivery-slots.php:216 includes/class-delivery-slots.php:347
+msgid "Delivery day"
+msgstr "يوم التوصيل"
+
+#: includes/class-delivery-slots.php:218
+msgid "Choose a day"
+msgstr "اختر يومًا"
+
+#: includes/class-delivery-slots.php:227 includes/class-delivery-slots.php:360
+msgid "Delivery time"
+msgstr "وقت التوصيل"
+
+#: includes/class-delivery-slots.php:229
+msgid "Choose a time"
+msgstr "اختر وقتًا"
+
+#. translators: Added after a delivery time that cannot be chosen any more.
+#: includes/class-delivery-slots.php:310
+msgid "(not available)"
+msgstr "(غير متاح)"
+
+#: includes/class-delivery-slots.php:348
+msgid "Delivery day (optional)"
+msgstr "يوم التوصيل (اختياري)"
+
+#: includes/class-delivery-slots.php:361
+msgid "Delivery time (optional)"
+msgstr "وقت التوصيل (اختياري)"
+
+#. translators: 1: date, for example "Monday 7 December 2026", 2: time slot,
+#. for example "09:00 – 12:00"
+#: includes/class-order-meta.php:76
+#, php-format
+msgid "%1$s, %2$s"
+msgstr "%1$s، %2$s"
+
+#: includes/class-order-meta.php:94
+msgid "Delivery slot:"
+msgstr "موعد التوصيل:"
+
+#. translators: Short date format for the orders list, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-order-meta.php:148
+msgid "D j M"
+msgstr "D j M"
+
+#: includes/class-order-meta.php:174 includes/class-order-meta.php:197
+msgid "Delivery slot"
+msgstr "موعد التوصيل"
+
+#. translators: Date format for the delivery day, see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-order-meta.php:339
+msgid "l j F Y"
+msgstr "l j F Y"
+
+#: includes/class-plugin.php:88
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: includes/class-plugin.php:104
+msgid "Souk Tools needs WooCommerce to be installed and active."
+msgstr "يحتاج Souk Tools إلى تثبيت WooCommerce وتفعيله."
+
+#: includes/class-settings-page.php:46
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#: includes/class-settings-page.php:47 includes/class-settings-page.php:150
+msgid "Delivery slots"
+msgstr "مواعيد التوصيل"
+
+#: includes/class-settings-page.php:63
+msgid "WhatsApp order button"
+msgstr "زر الطلب عبر واتساب"
+
+#: includes/class-settings-page.php:64
+msgid ""
+"Customers tap the button and WhatsApp opens with their order already "
+"written. You receive the message on the number below."
+msgstr ""
+"يضغط العميل على الزر فيُفتح واتساب وطلبه مكتوب مسبقًا. تصلك الرسالة على "
+"الرقم أدناه."
+
+#: includes/class-settings-page.php:69 includes/class-settings-page.php:156
+msgid "Enable"
+msgstr "تفعيل"
+
+#: includes/class-settings-page.php:70
+msgid "Show the WhatsApp order button"
+msgstr "إظهار زر الطلب عبر واتساب"
+
+#: includes/class-settings-page.php:76
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+#: includes/class-settings-page.php:77
+msgid ""
+"International format with the country code, for example +216 20 123 456."
+msgstr "بالصيغة الدولية مع رمز البلد، مثلًا ‎+216 20 123 456."
+
+#: includes/class-settings-page.php:84
+msgid "Button text"
+msgstr "نص الزر"
+
+#: includes/class-settings-page.php:90
+msgid "Show on"
+msgstr "الإظهار في"
+
+#: includes/class-settings-page.php:91
+msgid "Product pages"
+msgstr "صفحات المنتجات"
+
+#: includes/class-settings-page.php:98
+msgid "Cart page"
+msgstr "صفحة السلة"
+
+#: includes/class-settings-page.php:105
+msgid "Product page message"
+msgstr "رسالة صفحة المنتج"
+
+#: includes/class-settings-page.php:106
+msgid ""
+"You can use {product}, {quantity}, {price} (one item), {total} (price x "
+"quantity), {url} and {site}."
+msgstr ""
+"يمكنك استخدام {product} و{quantity} و{price} (للقطعة الواحدة) و{total} "
+"(السعر × الكمية) و{url} و{site}."
+
+#: includes/class-settings-page.php:114
+msgid "Cart page message"
+msgstr "رسالة صفحة السلة"
+
+#: includes/class-settings-page.php:115
+msgid ""
+"You can use {items}, {total} and {site}. {items} lists every product with "
+"its quantity and price."
+msgstr ""
+"يمكنك استخدام {items} و{total} و{site}. يعرض {items} كل منتج مع كميته وسعره."
+
+#: includes/class-settings-page.php:151
+msgid ""
+"Customers choose a delivery day and a time slot at checkout. Full slots, "
+"closed days and past times are never offered, and the choice is checked "
+"again when the order is placed."
+msgstr ""
+"يختار العميل يوم التوصيل وموعده عند إتمام الطلب. لا تُعرض أبدًا المواعيد "
+"الممتلئة ولا أيام الإغلاق ولا الأوقات الفائتة، ويُعاد التحقق من الاختيار عند"
+" تأكيد الطلب."
+
+#: includes/class-settings-page.php:157
+msgid "Ask for a delivery day and time at checkout"
+msgstr "طلب يوم التوصيل ووقته عند إتمام الطلب"
+
+#: includes/class-settings-page.php:163
+msgid "Required"
+msgstr "إلزامي"
+
+#: includes/class-settings-page.php:164
+msgid "Customers must choose a slot to place the order"
+msgstr "يجب على العميل اختيار موعد لتأكيد الطلب"
+
+#: includes/class-settings-page.php:170
+msgid "Time slots"
+msgstr "فترات التوصيل"
+
+#: includes/class-settings-page.php:171
+msgid "One slot per line, for example 09:00-12:00."
+msgstr "فترة واحدة في كل سطر، مثلًا 09:00-12:00."
+
+#: includes/class-settings-page.php:179
+msgid "Orders per slot"
+msgstr "عدد الطلبات لكل موعد"
+
+#: includes/class-settings-page.php:180
+msgid "A slot is full after this many orders. 0 means no limit."
+msgstr "يصبح الموعد ممتلئًا بعد هذا العدد من الطلبات. 0 يعني بلا حد."
+
+#: includes/class-settings-page.php:191
+msgid "Days shown"
+msgstr "الأيام المعروضة"
+
+#: includes/class-settings-page.php:192
+msgid "How many open days customers can choose from."
+msgstr "عدد أيام العمل التي يمكن للعميل الاختيار منها."
+
+#: includes/class-settings-page.php:204
+msgid "Same-day cut-off"
+msgstr "آخر وقت للتوصيل في اليوم نفسه"
+
+#: includes/class-settings-page.php:205
+msgid ""
+"Orders placed before this time can be delivered today. After it, the first "
+"day offered is the next open day."
+msgstr ""
+"يمكن توصيل الطلبات المقدَّمة قبل هذا الوقت في اليوم نفسه. بعده، يكون أول يوم"
+" معروض هو يوم العمل التالي."
+
+#: includes/class-settings-page.php:213
+msgid "Closed days"
+msgstr "أيام الإغلاق"
+
+#: includes/class-settings-page.php:214
+msgid "No deliveries on these days of the week."
+msgstr "لا يوجد توصيل في أيام الأسبوع هذه."
+
+#: includes/class-settings-page.php:222
+msgid "Closed dates"
+msgstr "تواريخ الإغلاق"
+
+#: includes/class-settings-page.php:223
+msgid ""
+"Holidays and other days off. One date per line, for example 2027-03-20."
+msgstr ""
+"العطل الرسمية وأيام الراحة الأخرى. تاريخ واحد في كل سطر، مثلًا 2027-03-20."
+
+#: includes/class-settings-page.php:248
+msgid ""
+"The WhatsApp number does not look right. Use the international format with "
+"the country code, for example +216 20 123 456."
+msgstr ""
+"يبدو أن رقم واتساب غير صحيح. استخدم الصيغة الدولية مع رمز البلد، مثلًا ‎+216"
+" 20 123 456."
+
+#: includes/class-settings-page.php:266
+msgid ""
+"Some time slots were removed because they were not written as HH:MM-HH:MM, "
+"ended before they started, or were repeated."
+msgstr ""
+"حُذفت بعض الفترات لأنها لم تُكتب بصيغة HH:MM-HH:MM، أو تنتهي قبل أن تبدأ، أو"
+" مكررة."
+
+#: includes/class-settings-page.php:270
+msgid ""
+"Add at least one time slot, or customers will not be able to choose a "
+"delivery time."
+msgstr ""
+"أضف فترة واحدة على الأقل، وإلا فلن يتمكن العملاء من اختيار وقت التوصيل."
+
+#: includes/class-settings-page.php:288
+msgid ""
+"Some closed dates were removed because they were not real dates written as "
+"YYYY-MM-DD, or were repeated."
+msgstr ""
+"حُذفت بعض تواريخ الإغلاق لأنها ليست تواريخ صحيحة بصيغة YYYY-MM-DD، أو مكررة."
+
+#: includes/class-settings-page.php:309
+msgid ""
+"The same-day cut-off must be a time such as 12:00. The default time was "
+"saved instead."
+msgstr ""
+"يجب أن يكون آخر وقت للتوصيل في اليوم نفسه وقتًا مثل 12:00. حُفظ الوقت "
+"الافتراضي بدلًا منه."
+
+#: includes/class-settings.php:57
+msgid "Order on WhatsApp"
+msgstr "اطلب عبر واتساب"
+
+#. translators: Default WhatsApp message. Keep the words in {braces}, they are
+#. replaced by the order details.
+#: includes/class-settings.php:61
+msgid ""
+"Hello {site}, I would like to order:\n"
+"{quantity} x {product} ({price} each)\n"
+"Total: {total}\n"
+"{url}"
+msgstr ""
+"مرحبًا {site}، أود أن أطلب:\n"
+"{quantity} × {product} ({price} للقطعة)\n"
+"المجموع: {total}\n"
+"{url}"
+
+#. translators: Default WhatsApp message. Keep the words in {braces}, they are
+#. replaced by the order details.
+#: includes/class-settings.php:65
+msgid ""
+"Hello {site}, I would like to order:\n"
+"{items}\n"
+"Total: {total}"
+msgstr ""
+"مرحبًا {site}، أود أن أطلب:\n"
+"{items}\n"
+"المجموع: {total}"
+
+#: includes/class-whatsapp-button.php:368
+msgid "Please choose the product options first."
+msgstr "يرجى اختيار خيارات المنتج أولًا."
